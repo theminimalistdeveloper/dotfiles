@@ -8,16 +8,20 @@ ModulePill {
   readonly property bool hasBattery: battery && battery.isLaptopBattery
   readonly property bool isCharging: battery ? battery.state === UPowerDeviceState.Charging : false
   readonly property bool isFull: battery ? battery.state === UPowerDeviceState.FullyCharged : false
-  readonly property int percent: battery ? Math.round(battery.percentage) : 0
+  readonly property int percent: battery ? Math.round(battery.percentage * 100) : 0
 
   readonly property string icon: isCharging ? "\uf0e7"
-                          : percent >= 95 ? "\uf244"
-                          : percent >= 70 ? "\uf243"
-                          : percent >= 45 ? "\uf242"
-                          : percent >= 20 ? "\uf241"
-                          : "\uf240"
+                          : percent >= 95 ? "\uf240"   // battery-full
+                          : percent >= 70 ? "\uf241"   // battery-three-quarters
+                          : percent >= 45 ? "\uf242"   // battery-half
+                          : percent >= 20 ? "\uf243"   // battery-quarter
+                          : "\uf244"                    // battery-empty
 
   readonly property bool low: hasBattery && !isCharging && percent <= 20
+
+  function tooltipTextString() {
+    return "Battery · " + root.percent + "%" + (root.isCharging ? " · charging" : "")
+  }
 
   visible: hasBattery
   implicitWidth: row.width + 22
@@ -31,7 +35,7 @@ ModulePill {
       anchors.verticalCenter: parent.verticalCenter
       text: root.icon
       font.family: Theme.fontFamily
-      font.pixelSize: Theme.fontSize
+      font.pixelSize: Theme.iconSize
       font.bold: true
       color: Theme.text
     }

@@ -13,9 +13,12 @@ ModulePill {
                         : root.mode === "ethernet" ? "\uef44"
                         : "\uf071"
 
-  readonly property string statusText: root.mode === "wifi" ? root.signal + "%"
-                          : root.mode === "ethernet" ? root.ssid
-                          : "OFF"
+  function tooltipTextString() {
+    const mode = root.mode
+    if (mode === "wifi") return "Wi-Fi · " + root.ssid + " · " + root.signal + "%"
+    if (mode === "ethernet") return "Ethernet · " + root.ssid
+    return "Network off"
+  }
 
   implicitWidth: row.width + 22
 
@@ -54,26 +57,7 @@ ModulePill {
       anchors.verticalCenter: parent.verticalCenter
       text: root.icon
       font.family: Theme.fontFamily
-      font.pixelSize: Theme.fontSize
-      font.bold: true
-      color: Theme.text
-    }
-
-    Text {
-      anchors.verticalCenter: parent.verticalCenter
-      text: root.statusText
-      font.family: Theme.fontFamily
-      font.pixelSize: Theme.fontSize
-      font.bold: true
-      color: Theme.text
-    }
-
-    Text {
-      anchors.verticalCenter: parent.verticalCenter
-      visible: root.mode === "wifi"
-      text: root.ssid
-      font.family: Theme.fontFamily
-      font.pixelSize: Theme.fontSize
+      font.pixelSize: Theme.iconSize
       font.bold: true
       color: Theme.text
     }

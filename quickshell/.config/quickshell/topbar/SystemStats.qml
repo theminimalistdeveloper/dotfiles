@@ -2,7 +2,7 @@ import Quickshell
 import Quickshell.Io
 import QtQuick
 
-ModulePill {
+Item {
   id: root
 
   property int cpu: 0
@@ -19,7 +19,8 @@ ModulePill {
 
   readonly property string sysTempDisplay: root.sysTemp > 0 ? root.sysTemp + "\u00b0" : "--"
 
-  implicitWidth: row.width + 22
+  implicitHeight: Theme.barHeight - 12
+  implicitWidth: statsRow.width
 
   Process {
     id: statsProc
@@ -46,108 +47,39 @@ ModulePill {
   }
 
   Row {
-    id: row
+    id: statsRow
     anchors.centerIn: parent
-    spacing: 8
+    spacing: 3
 
-    Row {
-      spacing: 3
-      Text {
-        anchors.verticalCenter: parent.verticalCenter
-        text: root.cpuIcon
-        font.family: Theme.fontFamily
-        font.pixelSize: Theme.fontSize
-        font.bold: true
-        color: Theme.text
-      }
-      Text {
-        anchors.verticalCenter: parent.verticalCenter
-        text: root.cpu + "%"
-        font.family: Theme.fontFamily
-        font.pixelSize: Theme.fontSize
-        font.bold: true
-        color: Theme.text
-      }
+    StatPill {
+      icon: root.cpuIcon
+      value: root.cpu + "%"
+      label: "CPU"
     }
 
-    Row {
-      spacing: 3
-      Text {
-        anchors.verticalCenter: parent.verticalCenter
-        text: root.ramIcon
-        font.family: Theme.fontFamily
-        font.pixelSize: Theme.fontSize
-        font.bold: true
-        color: Theme.text
-      }
-      Text {
-        anchors.verticalCenter: parent.verticalCenter
-        text: root.ram + "%"
-        font.family: Theme.fontFamily
-        font.pixelSize: Theme.fontSize
-        font.bold: true
-        color: Theme.text
-      }
+    StatPill {
+      icon: root.ramIcon
+      value: root.ram + "%"
+      label: "RAM"
     }
 
-    Row {
-      spacing: 3
-      Text {
-        anchors.verticalCenter: parent.verticalCenter
-        text: root.diskIcon
-        font.family: Theme.fontFamily
-        font.pixelSize: Theme.fontSize
-        font.bold: true
-        color: Theme.text
-      }
-      Text {
-        anchors.verticalCenter: parent.verticalCenter
-        text: root.disk + "%"
-        font.family: Theme.fontFamily
-        font.pixelSize: Theme.fontSize
-        font.bold: true
-        color: Theme.text
-      }
+    StatPill {
+      icon: root.diskIcon
+      value: root.disk + "%"
+      label: "Disk"
     }
 
-    Row {
-      spacing: 3
-      Text {
-        anchors.verticalCenter: parent.verticalCenter
-        text: root.tempIcon
-        font.family: Theme.fontFamily
-        font.pixelSize: Theme.fontSize
-        font.bold: true
-        color: Theme.text
-      }
-      Text {
-        anchors.verticalCenter: parent.verticalCenter
-        text: root.sysTempDisplay
-        font.family: Theme.fontFamily
-        font.pixelSize: Theme.fontSize
-        font.bold: true
-        color: Theme.text
-      }
+    StatPill {
+      icon: root.tempIcon
+      value: root.sysTempDisplay
+      label: "Temp"
     }
 
-    Row {
-      spacing: 3
-      Text {
-        anchors.verticalCenter: parent.verticalCenter
-        text: root.gpuIcon
-        font.family: Theme.fontFamily
-        font.pixelSize: Theme.fontSize
-        font.bold: true
-        color: Theme.text
-      }
-      Text {
-        anchors.verticalCenter: parent.verticalCenter
-        text: root.gpuTemp
-        font.family: Theme.fontFamily
-        font.pixelSize: Theme.fontSize
-        font.bold: true
-        color: Theme.text
-      }
+    StatPill {
+      icon: root.gpuIcon
+      value: root.gpuTemp
+      label: "GPU"
+      visible: root.gpuTemp !== "--"
     }
   }
 }

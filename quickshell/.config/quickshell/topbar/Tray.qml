@@ -14,6 +14,14 @@ Row {
       id: pill
 
       required property var modelData
+      property bool isBluetooth: /bluetooth|bluez|blueman/i.test(
+        modelData.id + " " + modelData.title + " " + modelData.tooltipTitle)
+
+      visible: !isBluetooth
+
+      function tooltipTextString() {
+        return modelData.tooltipTitle
+      }
 
       implicitWidth: iconSource.width + 16
       implicitHeight: Theme.barHeight - 10

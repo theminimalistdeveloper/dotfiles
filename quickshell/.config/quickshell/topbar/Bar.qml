@@ -45,11 +45,19 @@ PanelWindow {
     anchors.verticalCenter: parent.verticalCenter
     spacing: 6
 
+    Bluetooth {}
     Tray {}
     Network {}
     Volume {}
     Battery {}
     SystemStats {}
     Clock {}
+  }
+
+  Tooltip {
+    id: barTip
+    anchorItem: BarState.tooltipAnchor
+    title: BarState.tooltipText
+    show: BarState.tooltipShown
   }
 }

@@ -15,6 +15,10 @@ ModulePill {
     command: ["gnome-calendar"]
   }
 
+  function tooltipTextString() {
+    return Qt.formatDateTime(clock.date, "dddd, MMMM d, yyyy")
+  }
+
   implicitWidth: row.width + 24
 
   Row {
@@ -26,7 +30,7 @@ ModulePill {
       anchors.verticalCenter: parent.verticalCenter
       text: "\uf017"
       font.family: Theme.fontFamily
-      font.pixelSize: Theme.fontSize
+      font.pixelSize: Theme.iconSize
       font.bold: true
       color: Theme.text
     }

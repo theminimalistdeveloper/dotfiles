@@ -18,6 +18,10 @@ ModulePill {
                           : volumePercent < 60 ? "\uf027"
                           : "\uf028"
 
+  function tooltipTextString() {
+    return "Volume · " + root.volumePercent + "%" + (root.isMuted ? " · muted" : "")
+  }
+
   implicitWidth: row.width + 22
 
   Row {
@@ -29,16 +33,7 @@ ModulePill {
       anchors.verticalCenter: parent.verticalCenter
       text: root.icon
       font.family: Theme.fontFamily
-      font.pixelSize: Theme.fontSize
-      font.bold: true
-      color: Theme.text
-    }
-
-    Text {
-      anchors.verticalCenter: parent.verticalCenter
-      text: root.isMuted ? "MUTE" : root.volumePercent + "%"
-      font.family: Theme.fontFamily
-      font.pixelSize: Theme.fontSize
+      font.pixelSize: Theme.iconSize
       font.bold: true
       color: Theme.text
     }

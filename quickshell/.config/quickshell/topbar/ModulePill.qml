@@ -12,6 +12,10 @@ Item {
   property bool hovered: false
   property bool active: false
 
+  function tooltipTextString() {
+    return ""
+  }
+
   implicitHeight: Theme.barHeight - 12
 
   Item {
@@ -29,5 +33,12 @@ Item {
       else root.clicked(mouse)
     }
     onWheel: (wheel) => root.wheeled(wheel)
+  }
+
+  onHoveredChanged: {
+    const text = root.tooltipTextString()
+    BarState.tooltipAnchor = root.hovered ? root : null
+    BarState.tooltipText = root.hovered ? text : ""
+    BarState.tooltipShown = root.hovered && text.length > 0
   }
 }

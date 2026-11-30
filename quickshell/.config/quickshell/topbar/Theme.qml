@@ -14,6 +14,7 @@ QtObject {
   readonly property color subtext0: "#a1a1a6"
   readonly property color lavender: "#0a84ff"
   readonly property color blue: "#0a84ff"
+  readonly property color blueMuted: "#7aa2c2"
   readonly property color sapphire: "#64d2ff"
   readonly property color sky: "#5ac8fa"
   readonly property color teal: "#40c8e0"
@@ -30,6 +31,7 @@ QtObject {
   readonly property int radius: 0
   readonly property string fontFamily: "Inter Nerd Font"
   readonly property int fontSize: 13
+  readonly property int iconSize: 16
 
   readonly property real barOpacity: 0.01
   readonly property real pillOpacity: 0.7
