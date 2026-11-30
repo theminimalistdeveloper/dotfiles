@@ -12,7 +12,7 @@ Item {
   property string gpuTemp: "--"
 
   readonly property string cpuIcon: "\uf2db"
-  readonly property string ramIcon: "\uefc5"
+  readonly property string ramIcon: "\uf1c0"
   readonly property string diskIcon: "\uf0a0"
   readonly property string tempIcon: "\uf2c9"
   readonly property string gpuIcon: "\uf4bc"
@@ -49,7 +49,7 @@ Item {
   Row {
     id: statsRow
     anchors.centerIn: parent
-    spacing: 3
+    spacing: 2.5
 
     StatPill {
       icon: root.cpuIcon
